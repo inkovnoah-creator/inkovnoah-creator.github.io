@@ -147,6 +147,7 @@ def load_guides(markets):
                 "date": date_string(meta.get("date")),
                 "updated": date_string(meta.get("updated") or meta.get("date")),
                 "featured": bool(meta.get("featured", False)),
+                "reviewed": bool(meta.get("reviewed", True)),
                 "body_html": markdown(body),
             })
     return guides
@@ -221,6 +222,8 @@ def generate_guides(markets, guides):
             "RELATED_CARDS": related_html,
             "GUIDE_INDEX_URL": f'/guides/{guide["market"]}/',
         })
+        if not guide["reviewed"]:
+            output = output.replace(" · Reviewed by Noah, Chenyi Freight Operations Team", "")
         out = DIST / guide["url"].lstrip("/")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(output, encoding="utf-8")
