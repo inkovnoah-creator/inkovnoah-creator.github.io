@@ -292,6 +292,55 @@ def inject_route_enhancements(markets, by_market):
         path.write_text(text, encoding="utf-8")
 
 
+def add_warehouse_information():
+    footer_note = (
+        '<p class="warehouse-locations"><strong>China warehouses</strong><br>'
+        'Yiwu, Zhejiang · Shenzhen, Guangdong<br>'
+        '<a href="/contact#warehouses">View warehouse details</a></p>'
+    )
+    contact_section = '''  <section class="bg" id="warehouses">
+    <div class="container">
+      <div class="section-head">
+        <h2>Our warehouses in China</h2>
+        <p>Warehouse locations in Yiwu and Shenzhen.</p>
+      </div>
+      <div class="grid-2">
+        <div class="feature">
+          <strong>Yiwu warehouse</strong>
+          <span>Yiwu, Zhejiang, China</span>
+        </div>
+        <div class="feature">
+          <strong>Shenzhen warehouse</strong>
+          <span>Unit 106, Building 3, No. 8 Wenming Road, East Area, Baishixia Community, Fuyong Subdistrict, Bao'an District, Shenzhen, Guangdong, China.</span>
+          <p lang="zh-CN">深圳仓：宝安区福永街道白石厦社区东区文明路8号3栋106号</p>
+          <p>Receiving name / <span lang="zh-CN">收货名称</span> — <span lang="zh-CN">禾辰</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+'''
+    contact = DIST / "contact.html"
+    text = contact.read_text(encoding="utf-8")
+    anchor = '  <section class="quote-section" id="quoteForm">'
+    if anchor not in text:
+        raise ValueError("Contact quote section missing; cannot place warehouse details")
+    contact.write_text(text.replace(anchor, contact_section + anchor, 1), encoding="utf-8")
+
+    for path in DIST.rglob("*.html"):
+        text = path.read_text(encoding="utf-8")
+        # Append to the existing footer contact column, including generated guides.
+        text, count = re.subn(
+            r'(<footer\b[^>]*>.*?<h4>Contact</h4>\s*<p>.*?</p>)',
+            lambda match: match.group(1) + footer_note,
+            text,
+            count=1,
+            flags=re.S,
+        )
+        if count:
+            path.write_text(text, encoding="utf-8")
+
+
 def redirect_html(target: str):
     return replace_tokens(read_template("redirect.html"), {"TARGET_URL": target, "FULL_TARGET_URL": SITE_URL + target})
 
@@ -433,6 +482,7 @@ def main():
     inject_organization()
     inject_route_enhancements(markets, by_market)
     write_redirect_pages(markets, redirects)
+    add_warehouse_information()
     write_robots()
     write_sitemap(markets, guides, by_market)
     validate(markets, redirects, guides)
