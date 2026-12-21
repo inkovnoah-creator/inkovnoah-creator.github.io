@@ -10,3 +10,45 @@
 - key: australia
   label: Australia
   landing_page: china-to-australia-shipping.html
+- key: new-zealand
+  label: New Zealand
+  landing_page: china-to-new-zealand-shipping.html
+- key: canada
+  label: Canada
+  landing_page: china-to-canada-shipping.html
+- key: uae
+  label: United Arab Emirates
+  landing_page: china-to-uae-shipping.html
+- key: saudi-arabia
+  label: Saudi Arabia
+  landing_page: china-to-saudi-arabia-shipping.html
+- key: kuwait
+  label: Kuwait
+  landing_page: china-to-kuwait-shipping.html
+- key: qatar
+  label: Qatar
+  landing_page: china-to-qatar-shipping.html
+- key: bahrain
+  label: Bahrain
+  landing_page: china-to-bahrain-shipping.html
+- key: oman
+  label: Oman
+  landing_page: china-to-oman-shipping.html
+- key: russia
+  label: Russia
+  landing_page: china-to-russia-shipping.html
+- key: kazakhstan
+  label: Kazakhstan
+  landing_page: china-to-kazakhstan-shipping.html
+- key: mexico
+  label: Mexico
+  landing_page: china-to-mexico-shipping.html
+- key: hawaii
+  label: Hawaii
+  landing_page: china-to-hawaii-shipping.html
+- key: puerto-rico
+  label: Puerto Rico
+  landing_page: china-to-puerto-rico-shipping.html
+- key: alaska
+  label: Alaska
+  landing_page: china-to-alaska-shipping.html
